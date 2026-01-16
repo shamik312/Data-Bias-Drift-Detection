@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ML Bias & Drift Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>ML Bias & Drift Monitoring Dashboard</h1>
+    <p>Adult Income Dataset | Logistic Regression</p>
+</header>
+
+<div class="container">
+
+    <!-- Bias Section -->
+    <section class="card">
+        <h2>⚖️ Bias Analysis</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Group</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in bias %}
+                <tr>
+                    <td>{{ row.group }}</td>
+                    <td>{{ row.precision }}</td>
+                    <td>{{ row.recall }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Drift Section -->
+    <section class="card">
+        <h2>📉 Data Drift (PSI)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>PSI</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in drift %}
+                <tr class="{{ d.status|lower }}">
+                    <td>{{ d.feature }}</td>
+                    <td>{{ d.psi }}</td>
+                    <td>{{ d.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<footer>
+    <p>ML Monitoring System • Internship Project</p>
+</footer>
+
+</body>
+</html>
